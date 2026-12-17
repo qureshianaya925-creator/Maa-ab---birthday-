@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maa'ab!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe0e9, #f8c6d8, #fbe8ed);
+  color: #713c50;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: appear .7s ease;
+}
+
+.page.active { display: flex; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 25px;
+  padding: 35px 25px;
+  width: min(100%, 520px);
+  box-shadow: 0 12px 35px rgba(130,65,90,.12);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+h2 { font-size: 2rem; }
+
+p { line-height: 1.8; }
+
+.heart {
+  font-size: 65px;
+  margin: 10px;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.13); }
+}
+
+button {
+  border: none;
+  background: #b85e7e;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 15px;
+  margin: 8px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { transform: translateY(-3px); background: #984565; }
+
+button.secondary {
+  background: white;
+  color: #984565;
+  border: 1px solid #d99ab1;
+}
+
+.small { font-size: 13px; opacity: .75; }
+
+.balloon-area {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.balloon {
+  font-size: 65px;
+  cursor: pointer;
+  transition: .3s;
+  animation: float 2s infinite ease-in-out;
+}
+
+.balloon:nth-child(even) { animation-delay: .5s; }
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.balloon.popped {
+  opacity: .2;
+  transform: scale(.5);
+  pointer-events: none;
+}
+
+.cake { font-size: 100px; margin: 15px; }
+
+.bouquet { font-size: 75px; margin: 15px; }
+
+.note {
+  background: #fff8fa;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 12px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+.letter {
+  text-align: left;
+  background: #fff9fb;
+  padding: 25px;
+  border-radius: 15px;
+  line-height: 2;
+}
+
+footer { margin-top: 25px; font-size: 12px; opacity: .7; }
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section class="page active" id="p0">
+  <div class="card">
+    <div class="heart">♡</div>
+    <p class="small">A little surprise made with love</p>
+    <h1>For Maa'ab</h1>
+    <p>Someone special deserves something special...</p>
+    <button onclick="go(1)">Open your surprise ♡</button>
+    <footer>made with love</footer>
+  </div>
+</section>
+
+<!-- BIRTHDAY GREETING -->
+<section class="page" id="p1">
+  <div class="card">
+    <div class="heart">💗</div>
+    <h1>Happy Birthday!</h1>
+    <h2>Maa'ab ♡</h2>
+    <p>Today is all about you, so let's make it a little extra special!</p>
+    <p>Are you ready for your surprise?</p>
+    <button onclick="go(2)">YES! ♡</button>
+    <button class="secondary" onclick="go(2)">Obviously!</button>
+  </div>
+</section>
+
+<!-- BALLOONS -->
+<section class="page" id="p2">
+  <div class="card">
+    <h1>Pop the balloons!</h1>
+    <p>Tap all four balloons to reveal your next surprise.</p>
+    <div class="balloon-area">
+      <span class="balloon" onclick="pop(this)">🎈</span>
+      <span class="balloon" onclick="pop(this)">🎈</span>
+      <span class="balloon" onclick="pop(this)">🎈</span>
+      <span class="balloon" onclick="pop(this)">🎈</span>
+    </div>
+    <p id="balloon-count">4 balloons left!</p>
+    <button id="balloon-next" onclick="go(3)" disabled>Continue ♡</button>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="page" id="p3">
+  <div class="card">
+    <h1>Make a wish!</h1>
+    <div class="cake">🎂</div>
+    <p>A birthday wish just for you...</p>
+    <button onclick="makeWish()" id="wish-button">Make your wish ✨</button>
+    <p id="wish-message"></p>
+    <button id="cake-next" onclick="go(4)" style="display:none">Next surprise ♡</button>
+  </div>
+</section>
+
+<!-- FLOWERS -->
+<section class="page" id="p4">
+  <div class="card">
+    <h1>A bouquet for you</h1>
+    <div class="bouquet">💐</div>
+    <p>Because you deserve all the flowers in the world.</p>
+    <div class="note">🌷 You make ordinary days beautiful.</div>
+    <div class="note">🌸 Never stop being your lovely self.</div>
+    <div class="note">🌹 You deserve endless happiness.</div>
+    <button onclick="go(5)">One last thing ♡</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="p5">
+  <div class="card">
+    <h1>A little letter</h1>
+    <div class="letter">
+      Dear Maa'ab,<br><br>
+      Happy Birthday! I hope your special day is filled with happiness,
+      laughter and beautiful memories. May this new year of your life
+      bring you countless reasons to smile and everything your heart
+      wishes for.<br><br>
+      Keep shining, keep smiling and always remember how special you are.
+      You deserve all the lovely things life has to offer.<br><br>
+      With lots of love,<br>
+      ♡
+    </div>
+    <button onclick="go(6)">Finish the surprise ♡</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="p6">
+  <div class="card">
+    <div class="heart">💗</div>
+    <h1>Happy Birthday</h1>
+    <h2>Maa'ab!</h2>
+    <p>May your days be as lovely as you are.</p>
+    <p>Here's to another year of beautiful memories, laughter and love.</p>
+    <div style="font-size:35px">🎀 🌷 ✨ 💐</div>
+    <p>Made especially for you ♡</p>
+    <button onclick="go(0)">Replay your surprise</button>
+  </div>
+</section>
+
+<script>
+function go(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById('p' + number).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+let popped = 0;
+
+function pop(balloon) {
+  if (balloon.classList.contains('popped')) return;
+  balloon.classList.add('popped');
+  popped++;
+  const left = 4 - popped;
+  document.getElementById('balloon-count').textContent =
+    left === 0 ? 'All balloons popped! ✨' : left + ' balloons left!';
+  if (popped === 4) {
+    document.getElementById('balloon-next').disabled = false;
+  }
+}
+
+function makeWish() {
+  document.getElementById('wish-message').textContent =
+    'May all your beautiful wishes come true! ✨';
+  document.getElementById('wish-button').style.display = 'none';
+  document.getElementById('cake-next').style.display = 'inline-block';
+}
+</script>
+
+</body>
+</html>
